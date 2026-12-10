@@ -2,14 +2,18 @@
 
 A polished, standalone 6×6 pixel-style internet provider business game.
 
-## Play
+## Download and play offline
 
-Open `index.html` in a browser, or enable **GitHub Pages** for this repository:
+1. On this repository page, click **Code → Download ZIP**.
+2. Extract the ZIP into a folder.
+3. Open `loader.html` in a modern web browser. It loads the game from the extracted folder; no installer or internet connection is needed.
+4. From the game menu choose **NEW GAME**, or choose **CONTINUE** to resume a save in that browser.
 
-1. Open **Settings → Pages**.
-2. Set **Source** to **Deploy from a branch**.
-3. Choose `main` and `/ (root)`.
-4. Save and open the generated Pages URL.
+Keep `loader.html`, `index.html`, `game.js`, and `styles.css` together in the same folder. You can also skip the loader and open `index.html` directly.
+
+## Play online
+
+Open the GitHub Pages site: https://iamgth.github.io/ISP-Tycoon-Game/
 
 ## Gameplay
 
@@ -22,4 +26,4 @@ Open `index.html` in a browser, or enable **GitHub Pages** for this repository:
 
 ## Controls
 
-Choose a build item from the left panel, click a map tile to place it, and use **Demolish** to remove structures or cables. Contract offers and network health are displayed on the right.
+Choose a build item from the left panel, click a city block to place it, and use **Demolish** to remove structures or cables. Contract offers and network health are displayed on the right.

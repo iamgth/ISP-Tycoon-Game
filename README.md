@@ -1,27 +1,24 @@
 # ISP Tycoon
 
-Build your internet provider across original overhead city maps. Buy houses and install server equipment in properties you own, then expand coverage and serve customers.
+Choose a starting city, rent or buy a property, install a server, and expand your ISP into other cities.
 
-## Play online
+## Play
 
-**[▶ Play ISP Tycoon in your browser](https://iamgth.github.io/ISP-Tycoon-Game/)** — no download required.
+[▶ Play ISP Tycoon online](https://iamgth.github.io/ISP-Tycoon-Game/)
 
-## Buy property and install network equipment
+## How the property and city systems work
 
-1. Select **Buy House** in the build menu and purchase a parcel for $900.
-2. Select **Server Rack** and click a house you own to install the server.
-3. Routers, towers, and cables can be placed on available lots. Bulldoze first removes equipment; select the lot again to sell its house for a partial refund.
-4. Extend coverage and accept customer contracts for rewards and daily income.
+- Select a starting city before starting a new game.
+- Buy a house for **$900**, or rent one with a **$250 deposit** and **$12 daily rent**.
+- Install a server rack only at a house you own or rent.
+- Every city has its own saved property and equipment portfolio.
+- Choose another city from the operating-city selector and purchase a **$2,500 expansion permit** to open it. Each unlocked city starts with its own empty property market.
+- Rented properties in all of your cities charge rent each day. Bulldoze removes equipment; selecting an empty owned house sells it for a partial refund, while selecting an empty rental ends the lease.
 
-Choose one of seven original fictional overhead city layouts inspired by Prague, Madrid, London, Washington D.C., New York, Brasília, and Cape Town. The maps are game art, not exact real street maps.
+Other game features include custom router designs, original Wi-Fi package add-ons, customer contracts, coverage, and daily income. Game saves are stored locally in the browser.
 
-## Design your ISP products
+The city layouts are original overhead 2D game maps inspired by Prague, Madrid, London, Washington D.C., New York, Brasília, and Cape Town; they are not exact real street maps.
 
-- Create router models with your own names, coverage range, and cost.
-- Create Wi-Fi plans with your own names, monthly prices, and original fictional entertainment add-ons.
-- Assign plans to customer contracts to generate recurring income.
-- Router designs, plans, houses, and progress are saved in your browser.
+## Download
 
-## Download and play offline
-
-Click **Code → Download ZIP**, extract the archive, and open `index.html`. Keep the game files together.
+Click **Code → Download ZIP**, extract the archive, and open `index.html`.

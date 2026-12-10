@@ -1,50 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172b31">
-  <title>ISP Tycoon — Build Your Network</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="city-map.css">
-  <link rel="stylesheet" href="custom-products.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#172b31">
+  <title>ISP Tycoon — Build Your Network</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="city-map.css"><link rel="stylesheet" href="custom-products.css">
 </head>
 <body>
   <div id="mainMenu" class="menu-screen" aria-modal="true" role="dialog" aria-labelledby="menuTitle">
     <div class="menu-skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="menu-card">
-      <div class="menu-mark">◆ <span>NETWORK TYCOON</span></div>
-      <p class="eyebrow">A CITY-BUILDING ISP MANAGEMENT GAME</p>
-      <h1 id="menuTitle">Connect the<br><em>whole city.</em></h1>
-      <p class="menu-copy">Design your own routers and Wi-Fi bundles, then build your network in a hand-crafted overhead city.</p>
-      <div class="menu-actions"><button id="newGameBtn" class="menu-primary">NEW GAME <span>▶</span></button><button id="continueBtn" class="menu-secondary">CONTINUE <span>↗</span></button></div>
-      <a class="online-game-link" href="https://iamgth.github.io/ISP-Tycoon-Game/" target="_blank" rel="noopener">PLAY ONLINE ↗</a>
-      <div class="menu-tip"><b>YOUR NETWORK. YOUR BRAND.</b><span>Custom routers · Wi-Fi packages · Seven city styles</span></div>
-    </div>
-    <div class="menu-footer">NEW ECHO CITY <span>EST. DAY 01</span></div>
+    <div class="menu-card"><div class="menu-mark">◆ <span>NETWORK TYCOON</span></div><p class="eyebrow">A CITY-BUILDING ISP MANAGEMENT GAME</p><h1 id="menuTitle">Connect the<br><em>whole city.</em></h1><p class="menu-copy">Choose your starting city, rent or buy properties, and grow your ISP into new markets.</p>
+      <label class="start-city-label" for="startCitySelect">CHOOSE YOUR STARTING CITY</label><select id="startCitySelect" class="start-city-select"><option value="prague">Prague</option><option value="madrid">Madrid</option><option value="london">London</option><option value="washington">Washington D.C.</option><option value="newyork">New York</option><option value="brasilia">Brasília</option><option value="cape-town">Cape Town</option></select>
+      <div class="menu-actions"><button id="newGameBtn" class="menu-primary">NEW GAME <span>▶</span></button><button id="continueBtn" class="menu-secondary">CONTINUE <span>↗</span></button></div><a class="online-game-link" href="https://iamgth.github.io/ISP-Tycoon-Game/" target="_blank" rel="noopener">PLAY ONLINE ↗</a><div class="menu-tip"><b>START LOCAL. EXPAND GLOBALLY.</b><span>Properties · Network hubs · City expansion</span></div>
+    </div><div class="menu-footer">NEW ECHO CITY <span>EST. DAY 01</span></div>
   </div>
   <main class="game-shell" id="gameShell" hidden>
     <header class="topbar"><div class="brand"><span class="brand-icon">◆</span><div><strong>NETWORK</strong><span>TYCOON</span></div></div><div class="stats"><div class="stat"><span>DAY</span><strong id="day">1</strong></div><div class="stat cash"><span>CASH</span><strong id="cash">$5,000</strong></div><div class="stat"><span>CUSTOMERS</span><strong id="customers">0</strong></div><div class="stat"><span>UPTIME</span><strong id="uptime">100%</strong></div></div><button id="menuBtn" class="icon-btn">MENU</button><button id="saveBtn" class="icon-btn" title="Save game">SAVE</button></header>
     <section class="workspace">
-      <aside class="left-panel panel">
-        <h2>BUILD NETWORK</h2>
-        <div class="build-list">
-          <button class="build-item active" data-tool="server"><span class="pixel-icon server-icon"></span><div><strong>Server Rack</strong><small>$800 · +20 Mbps</small></div></button>
-          <button class="build-item" data-tool="router"><span class="pixel-icon router-icon"></span><div><strong>Home Router</strong><small>$350 · Range 1</small></div></button>
-          <button class="build-item" data-tool="tower"><span class="pixel-icon tower-icon"></span><div><strong>5G Tower</strong><small>$1,200 · Coverage 2</small></div></button>
-          <button class="build-item" data-tool="cable"><span class="pixel-icon cable-icon"></span><div><strong>Fiber Cable</strong><small>$100 · Underground link</small></div></button>
-          <button class="build-item" data-tool="bulldoze"><span class="pixel-icon bulldoze-icon"></span><div><strong>Bulldozer</strong><small>Remove a building</small></div></button>
-        </div>
-        <div class="legend"><span><i class="dot covered"></i>Covered blocks</span><span><i class="dot demand"></i>High demand</span></div>
-        <section class="design-panel"><h2>DESIGN A ROUTER</h2><form id="routerDesignForm" class="designer-form"><label for="routerName">Model name</label><input id="routerName" maxlength="24" placeholder="e.g. Skyline Mesh" required><label for="routerRange">Coverage range</label><select id="routerRange"><option value="1">Local · 1 block</option><option value="2">City · 2 blocks</option><option value="3">Wide · 3 blocks</option></select><label for="routerCost">Build cost ($100–$5,000)</label><input id="routerCost" type="number" min="100" max="5000" step="50" value="500" required><button type="submit">SAVE ROUTER DESIGN</button></form><label for="routerDesignSelect">Active model</label><select id="routerDesignSelect" class="wide-select"></select></section>
-        <section class="design-panel"><h2>CREATE WI-FI PACKAGE</h2><form id="packageForm" class="designer-form"><label for="packageName">Package name</label><input id="packageName" maxlength="28" placeholder="e.g. Moonlight Max" required><label for="packagePrice">Monthly price ($5–$200)</label><input id="packagePrice" type="number" min="5" max="200" step="1" value="29" required><label for="packageAddon">Original entertainment add-on</label><select id="packageAddon"><option>None</option><option>GlowScreen Library</option><option>CloudArcade Pass</option><option>SoundNest Music</option></select><button type="submit">CREATE PACKAGE</button></form><div id="packageList" class="custom-list" aria-live="polite"></div></section>
-      </aside>
-      <section class="map-section"><div class="map-toolbar"><div><h1 id="cityHeading">CITY NETWORK</h1><p id="mapStatus">Choose a city, then start a game.</p></div><div class="map-actions"><label for="citySelect">CITY</label><select id="citySelect" aria-label="Choose a city layout"><option value="prague">Prague</option><option value="madrid">Madrid</option><option value="london">London</option><option value="washington">Washington D.C.</option><option value="newyork">New York</option><option value="brasilia">Brasília</option><option value="cape-town">Cape Town</option></select><button id="endDayBtn" class="end-day">END DAY <b>▶</b></button></div></div><div id="map" class="map" aria-label="Original overhead city map with buildable service areas"></div><div class="map-caption"><span>ORIGINAL 2D CITY MAP · CLICK A BUILDING PARCEL</span><span>Pick a city style and expand your network</span></div></section>
+      <aside class="left-panel panel"><h2>BUILD NETWORK</h2><div class="build-list">
+        <button class="build-item active" data-tool="house"><span class="pixel-icon house-icon"></span><div><strong>Property</strong><small>Buy $900 · Rent $250 + $12/day</small></div></button>
+        <button class="build-item" data-tool="server"><span class="pixel-icon server-icon"></span><div><strong>Server Rack</strong><small>$800 · +20 Mbps</small></div></button>
+        <button class="build-item" data-tool="router"><span class="pixel-icon router-icon"></span><div><strong>Home Router</strong><small>$350 · Range 1</small></div></button>
+        <button class="build-item" data-tool="tower"><span class="pixel-icon tower-icon"></span><div><strong>5G Tower</strong><small>$1,200 · Coverage 2</small></div></button>
+        <button class="build-item" data-tool="cable"><span class="pixel-icon cable-icon"></span><div><strong>Fiber Cable</strong><small>$100 · Network link</small></div></button>
+        <button class="build-item" data-tool="bulldoze"><span class="pixel-icon bulldoze-icon"></span><div><strong>Sell / Remove</strong><small>Remove gear or property</small></div></button>
+      </div>
+      <section class="property-market"><strong>PROPERTY PORTFOLIO</strong><p>Buy for a one-time cost or rent with daily upkeep. Install server racks only in properties you own or rent.</p><label for="propertyMode">Property deal</label><select id="propertyMode" class="wide-select"><option value="buy">Buy · $900 one-time</option><option value="rent">Rent · $250 deposit + $12/day</option></select><span id="propertyCount" class="property-count">0 owned · 0 rented</span></section>
+      <section class="city-expansion"><strong>GROW TO ANOTHER CITY</strong><p>Choose a locked city on the map selector and buy an expansion permit to open a local market.</p><button id="expandCityBtn" class="expand-city-btn" hidden>EXPAND CITY · $2,500</button><small>Each city keeps its own properties and equipment.</small></section>
+      <section class="design-panel"><h2>DESIGN A ROUTER</h2><form id="routerDesignForm" class="designer-form"><label for="routerName">Model name</label><input id="routerName" maxlength="24" placeholder="e.g. Skyline Mesh" required><label for="routerRange">Coverage range</label><select id="routerRange"><option value="1">Local · 1 block</option><option value="2">City · 2 blocks</option><option value="3">Wide · 3 blocks</option></select><label for="routerCost">Build cost ($100–$5,000)</label><input id="routerCost" type="number" min="100" max="5000" step="50" value="500" required><button type="submit">SAVE ROUTER DESIGN</button></form><label for="routerDesignSelect">Active model</label><select id="routerDesignSelect" class="wide-select"></select></section>
+      <section class="design-panel"><h2>CREATE WI-FI PACKAGE</h2><form id="packageForm" class="designer-form"><label for="packageName">Package name</label><input id="packageName" maxlength="28" placeholder="e.g. Moonlight Max" required><label for="packagePrice">Monthly price ($5–$200)</label><input id="packagePrice" type="number" min="5" max="200" step="1" value="29" required><label for="packageAddon">Original entertainment add-on</label><select id="packageAddon"><option>None</option><option>GlowScreen Library</option><option>CloudArcade Pass</option><option>SoundNest Music</option></select><button type="submit">CREATE PACKAGE</button></form><div id="packageList" class="custom-list" aria-live="polite"></div></section></aside>
+      <section class="map-section"><div class="map-toolbar"><div><h1 id="cityHeading">CITY NETWORK</h1><p id="mapStatus">Choose a starting city and begin with a property.</p></div><div class="map-actions"><label for="citySelect">OPERATING CITY</label><select id="citySelect" aria-label="Choose an operating city"><option value="prague">Prague</option><option value="madrid">Madrid</option><option value="london">London</option><option value="washington">Washington D.C.</option><option value="newyork">New York</option><option value="brasilia">Brasília</option><option value="cape-town">Cape Town</option></select><button id="endDayBtn" class="end-day">END DAY <b>▶</b></button></div></div><div id="map" class="map" aria-label="Original overhead 2D city map with available properties"></div><div class="map-caption"><span>OVERHEAD CITY · CLICK A BUILDING TO BUY OR RENT</span><span>Properties and infrastructure are saved per city</span></div></section>
       <aside class="right-panel panel"><div class="panel-heading"><h2>CONTRACTS</h2><span id="contractCount">3 offers</span></div><div id="contracts" class="contracts"></div><div class="network-card"><h3>NETWORK HEALTH</h3><div class="meter"><span id="healthBar"></span></div><div class="health-values"><span>Capacity <b id="capacity">0 Mbps</b></span><span>Used <b id="used">0 Mbps</b></span></div></div></aside>
     </section>
   </main>
-  <div id="toast" class="toast" role="status"></div>
-  <script src="game.js"></script>
-  <script src="city-map.js"></script>
+  <div id="toast" class="toast" role="status"></div><script src="game.js"></script><script src="city-map.js"></script>
 </body>
 </html>

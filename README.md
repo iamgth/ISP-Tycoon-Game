@@ -1,22 +1,19 @@
-# ISP Tycoon
+# Network Tycoon
 
-An internet-provider management game played on OpenStreetMap city cores.
+An internet-provider management game using real OpenStreetMap city cores.
 
 ## Play
 
 [▶ Play online](https://iamgth.github.io/ISP-Tycoon-Game/)
 
-## New-company setup and management
+## Real city maps
 
-- Select a company name, starting city, start year, and number of rivals.
-- Begin in a garage with a starter server and founder. Grow customers against rival ISPs and the city's estimated population.
-- Simulation controls pause time or run at **1×, 2×, 3×, or 4×**. A game day takes 30 seconds at 1×. **NEXT DAY** advances immediately.
-- Take business loans; interest accrues daily and repayments use available cash.
-- Name and upgrade your office, hire technicians, sales staff, engineers, and support staff. Wages are paid daily.
-- Buy or rent mapped buildings, install network equipment, and unlock new cities.
+The game uses OpenStreetMap tiles for mapped streets and buildings in central areas of Prague, Madrid, London, Washington D.C., New York, Brasília, and Cape Town. It loads the mapped building footprints in the selected viewport from Overpass and makes those locations selectable. OSM is community-maintained, so unmapped or private buildings may be absent; this is not a guaranteed complete cadastral replica. Tiles and building data require internet access and may be limited by service availability. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
-## City-map data
+## Start a company and manage growth
 
-Maps use OpenStreetMap city-centre tiles and building footprints returned by the Overpass API. The game attempts to show every mapped building footprint returned for the selected city-core area. OpenStreetMap is community-maintained, so some real-world buildings may not be mapped. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Internet access is required for map tiles and live building data. If Overpass is unavailable, the map remains playable with sample locations.
+Choose a starting city, start year, and company name. Historical rival suggestions are selected automatically from the built-in city/year catalog. The catalog uses simplified local brand/market introduction years for gameplay and is not a complete list of operators or service areas.
 
-Game progress is saved in browser local storage. Router names, package names, and entertainment add-ons are player-created fictional content.
+Begin in a garage; grow customers and compete with rivals. Pause time or run at 1×–4×, research fiber/Wi-Fi/5G/cloud upgrades, take loans, name and upgrade the office, hire staff, and expand to new cities. Research points accrue once per in-game year. Share your company summary using the system share sheet or copy-to-clipboard fallback.
+
+Buy or rent mapped buildings, install network equipment, design routers and Wi-Fi packages, and complete customer contracts. Saves are stored in browser local storage.

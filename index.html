@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#172b31">
   <title>ISP Tycoon — Build Your Network</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="city-map.css">
 </head>
 <body>
   <div id="mainMenu" class="menu-screen" aria-modal="true" role="dialog" aria-labelledby="menuTitle">
@@ -53,7 +54,7 @@
       <section class="map-section">
         <div class="map-toolbar"><div><h1>NEW ECHO CITY</h1><p id="mapStatus">Select a building, then place it on the map.</p></div><button id="endDayBtn" class="end-day">END DAY <b>▶</b></button></div>
         <div id="map" class="map" aria-label="6 by 6 city map"></div>
-        <div class="map-caption"><span><i class="road-key"></i> CITY STREETS</span><span>CLICK A CITY BLOCK TO BUILD</span></div>
+        <div class="map-caption"><span><i class="road-key"></i> STREETS & AVENUES</span><span>RESIDENTIAL · DOWNTOWN · CIVIC · INDUSTRIAL · HARBOR</span></div>
       </section>
 
       <aside class="right-panel panel">
@@ -66,5 +67,6 @@
 
   <div id="toast" class="toast" role="status"></div>
   <script src="game.js"></script>
+  <script src="city-map.js"></script>
 </body>
 </html>

@@ -1,19 +1,15 @@
-# Network Tycoon
+# ISP Tycoon
 
-An internet-provider management game using real OpenStreetMap city cores.
+An internet-provider management game played on OpenStreetMap city cores.
+
+## Real buildings and physical network range
+
+The game now uses actual OpenStreetMap building footprints as selectable locations rather than a synthetic placement grid. Buy a mapped building for $900 or rent it for a $250 deposit plus $12 per in-game day, then place equipment in properties you occupy.
+
+Coverage is displayed as a map circle measured in metres: servers have a 100 m radius, routers have a 250 m radius multiplied by the router design's range, and 5G towers have a 1 km radius. Buildings inside a circle are highlighted as covered. Pan and zoom the map to inspect the city.
+
+OSM is community-maintained, so some buildings may be missing. City tiles and building data need an internet connection and may be limited by map/Overpass service availability. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
 ## Play
 
 [▶ Play online](https://iamgth.github.io/ISP-Tycoon-Game/)
-
-## Real city maps
-
-The game uses OpenStreetMap tiles for mapped streets and buildings in central areas of Prague, Madrid, London, Washington D.C., New York, Brasília, and Cape Town. It loads the mapped building footprints in the selected viewport from Overpass and makes those locations selectable. OSM is community-maintained, so unmapped or private buildings may be absent; this is not a guaranteed complete cadastral replica. Tiles and building data require internet access and may be limited by service availability. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
-
-## Start a company and manage growth
-
-Choose a starting city, start year, and company name. Historical rival suggestions are selected automatically from the built-in city/year catalog. The catalog uses simplified local brand/market introduction years for gameplay and is not a complete list of operators or service areas.
-
-Begin in a garage; grow customers and compete with rivals. Pause time or run at 1×–4×, research fiber/Wi-Fi/5G/cloud upgrades, take loans, name and upgrade the office, hire staff, and expand to new cities. Research points accrue once per in-game year. Share your company summary using the system share sheet or copy-to-clipboard fallback.
-
-Buy or rent mapped buildings, install network equipment, design routers and Wi-Fi packages, and complete customer contracts. Saves are stored in browser local storage.

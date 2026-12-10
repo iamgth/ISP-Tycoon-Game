@@ -1,78 +1,24 @@
-/* District layout and block names for New Echo City. */
-(function () {
-  const SIZE = 6;
-  const districts = [
-    ['residential','residential','commercial','commercial','waterfront','waterfront'],
-    ['residential','park','commercial','downtown','downtown','waterfront'],
-    ['residential','civic','downtown','downtown','commercial','residential'],
-    ['industrial','industrial','civic','downtown','residential','residential'],
-    ['industrial','industrial','residential','residential','park','residential'],
-    ['waterfront','waterfront','residential','residential','residential','residential']
-  ];
-  const names = {
-    residential:'Homes', commercial:'Market', downtown:'Downtown',
-    industrial:'Works', civic:'Civic', park:'Park', waterfront:'Harbor'
-  };
-  const map = document.getElementById('map');
-
-  function decorateCityMap() {
-    if (!map) return;
-    const tiles = Array.from(map.querySelectorAll('.tile'));
-    tiles.forEach((tile, index) => {
-      const row = Math.floor(index / SIZE);
-      const col = index % SIZE;
-      const district = districts[row][col];
-      tile.classList.remove('residential','commercial','industrial','park','downtown','civic','waterfront');
-      tile.classList.add(district);
-      tile.style.gridColumn = String(col * 2 + 1);
-      tile.style.gridRow = String(row * 2 + 1);
-      tile.title = `${names[district]} district — block ${row + 1}-${col + 1}`;
-      tile.setAttribute('aria-label', tile.title);
-      let badge = tile.querySelector('.district-name');
-      if (!badge) {
-        badge = document.createElement('span');
-        badge.className = 'district-name';
-        tile.appendChild(badge);
-      }
-      badge.textContent = names[district];
+/* Procedural top-down aerial city: twelve districts, local streets, avenues, and a ring road. */
+(function(){
+  const size=12, map=document.getElementById('map');
+  const names=['NORTH HILLS','OLD TOWN','CENTRAL AVENUE','RIVER MARKET','EAST DOCKS','SOUTH GARDENS','WEST WORKS','CIVIC QUARTER','MIDTOWN','LAKESIDE','UNIVERSITY','AIRPORT'];
+  const types=['residential','residential','downtown','commercial','waterfront','park','industrial','civic','downtown','waterfront','civic','industrial'];
+  function decorate(){
+    if(!map)return;
+    map.querySelectorAll('.street-segment,.district-label').forEach(e=>e.remove());
+    [...map.querySelectorAll('.tile')].forEach((tile,i)=>{
+      const row=Math.floor(i/size), col=i%size, district=Math.min(11,Math.floor(row/4)*4+Math.floor(col/3));
+      tile.className=`tile ${types[district]}`; if([14,27,42,65,88,103,119,132].includes(i))tile.classList.add('demand-cell');
+      tile.style.gridColumn=String(col*2+1); tile.style.gridRow=String(row*2+1); tile.title=`${names[district]} district — block ${row+1}-${col+1}`;
+      const label=document.createElement('span'); label.className='district-label'; label.textContent=(row%4===1&&col%3===1)?names[district]:''; tile.appendChild(label);
+      tile.addEventListener('click',()=>placeAt(i));
     });
-
-    map.querySelectorAll('.street-segment').forEach(road => road.remove());
-    for (let row = 0; row < SIZE; row++) {
-      for (let col = 0; col < SIZE; col++) {
-        if (col < SIZE - 1) {
-          const road = document.createElement('span');
-          road.className = `street-segment street-vertical${col === 2 ? ' avenue' : ''}`;
-          road.style.gridColumn = String(col * 2 + 2);
-          road.style.gridRow = String(row * 2 + 1);
-          road.setAttribute('aria-hidden', 'true');
-          map.appendChild(road);
-        }
-        if (row < SIZE - 1) {
-          const road = document.createElement('span');
-          road.className = `street-segment street-horizontal${row === 2 ? ' avenue' : ''}`;
-          road.style.gridColumn = String(col * 2 + 1);
-          road.style.gridRow = String(row * 2 + 2);
-          road.setAttribute('aria-hidden', 'true');
-          map.appendChild(road);
-        }
-        if (row < SIZE - 1 && col < SIZE - 1) {
-          const junction = document.createElement('span');
-          junction.className = `street-segment junction${row === 2 || col === 2 ? ' avenue-junction' : ''}`;
-          junction.style.gridColumn = String(col * 2 + 2);
-          junction.style.gridRow = String(row * 2 + 2);
-          junction.setAttribute('aria-hidden', 'true');
-          map.appendChild(junction);
-        }
-      }
+    for(let r=0;r<size;r++)for(let c=0;c<size;c++){
+      if(c<size-1)addRoad('vertical',c*2+2,r*2+1,c===5||c===8);
+      if(r<size-1)addRoad('horizontal',c*2+1,r*2+2,r===5||r===8);
+      if(r<size-1&&c<size-1)addRoad('junction',c*2+2,r*2+2,r===5||r===8||c===5||c===8);
     }
   }
-
-  // Keep the road layer whenever the original game rebuilds the 6×6 board.
-  const originalBuildMap = buildMap;
-  buildMap = function () {
-    originalBuildMap();
-    decorateCityMap();
-  };
-  decorateCityMap();
+  function addRoad(kind,col,row,major){const road=document.createElement('span'); road.className=`street-segment ${kind}${major?' major':''}`; road.style.gridColumn=col; road.style.gridRow=row; road.setAttribute('aria-hidden','true'); map.appendChild(road);}
+  decorate();
 })();

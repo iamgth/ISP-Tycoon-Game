@@ -1,23 +1,22 @@
-/* OpenStreetMap-based true overhead city view plus translucent buildable service blocks. */
-#map.map{position:relative;width:100%;height:min(68vh,760px);min-height:500px;max-height:none;aspect-ratio:auto;display:block;overflow:hidden;padding:0;border:3px solid #354447;background:#d8e2d9;box-shadow:inset 0 0 0 4px #747c70;z-index:0}
-#map.real-city-map .leaflet-tile-pane{filter:saturate(.88) contrast(1.02)}
-#map.real-city-map .leaflet-control-attribution{font-size:10px}
-#map.real-city-map .leaflet-control-zoom a{color:#17222d}
-.city-block-marker{background:transparent!important;border:0!important}
-#map .tile{position:relative!important;left:auto!important;top:auto!important;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:1px solid rgba(36,79,63,.58);border-radius:0;background:rgba(89,159,111,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);cursor:pointer;overflow:hidden;z-index:1;transition:background .12s,border-color .12s}
-#map .tile:hover{background:rgba(104,201,138,.25);border:2px solid #18794e;z-index:5}
-#map .tile.residential{background-color:rgba(87,166,105,.09)}#map .tile.commercial{background-color:rgba(230,177,73,.1)}#map .tile.downtown{background-color:rgba(101,143,173,.1)}#map .tile.civic{background-color:rgba(192,174,116,.1)}#map .tile.waterfront{background-color:rgba(73,154,168,.1)}#map .tile.park{background-color:rgba(62,157,86,.12)}#map .tile.industrial{background-color:rgba(111,118,112,.12)}
-#map .tile.covered{background-color:rgba(33,165,106,.26);outline:2px solid #21a56a;outline-offset:-2px}
-#map .tile.demand-cell:not(.covered){box-shadow:inset 0 0 0 2px rgba(231,173,67,.85)}
-#map .district-label{position:absolute;left:2px;top:2px;max-width:95%;padding:1px 3px;background:rgba(255,250,226,.82);border:1px solid rgba(65,77,65,.55);color:#293a34;font:700 clamp(6px,.65vw,9px)/1.15 ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-#map .city-art{display:none}
-#map .structure{position:absolute;left:50%;top:50%;width:44%;height:44%;transform:translate(-50%,-50%);z-index:4;border:2px solid #17222d;border-radius:3px;box-shadow:1px 2px 3px #14231c99;pointer-events:none}
-#map .structure.server{background:repeating-linear-gradient(180deg,#263a47 0 18%,#486777 18% 23%,#a7d6a5 23% 28%,#263a47 28% 46%)}#map .structure.server:after{content:"";position:absolute;left:12%;top:15%;width:4px;height:4px;border-radius:50%;background:#76f0b5;box-shadow:8px 0 #f1cf6b,16px 0 #76f0b5}
-#map .structure.router{width:50%;height:32%;border-radius:50%;background:linear-gradient(#edf4dc 0 26%,#61bd8c 27% 78%,#2c7d67 79%)}#map .structure.router:after{content:"";position:absolute;left:50%;top:-75%;height:80%;border-left:2px solid #314b4a}
-#map .structure.tower{width:12%;height:72%;border:0;border-radius:0;background:linear-gradient(90deg,#9aa6a1,#394a50 45%,#d1d1b4 65%,#56615c)}#map .structure.tower:after{content:"";position:absolute;left:-100%;top:6%;width:280%;height:22%;border:2px solid #394a50;border-radius:50%;box-shadow:0 10px 0 -2px #d5c777,0 20px 0 -2px #d5c777}
-#map .structure.cable{width:72%;height:10%;border:0;border-radius:8px;background:#efcd64;box-shadow:0 1px 2px #675b37;transform:translate(-50%,-50%) rotate(-24deg)}
-#map.map-fallback{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));gap:2px;padding:5px;overflow:auto;background:#a5b79d}
-#map.map-fallback .tile{border:2px solid #59685c!important;background:#759a77!important}
-#map.map-fallback .tile.residential{background:#80a878!important}#map.map-fallback .tile.commercial{background:#c5ab76!important}#map.map-fallback .tile.downtown{background:#899fa3!important}#map.map-fallback .tile.industrial{background:#9da398!important}#map.map-fallback .tile.park{background:#6ea36c!important}#map.map-fallback .tile.waterfront{background:#77a9aa!important}
-#map.map-fallback .district-label{font-size:6px}
-@media(max-width:800px){#map.map{height:62vh;min-height:390px}.map-toolbar{height:auto;min-height:68px;gap:8px;flex-wrap:wrap}#map .district-label{font-size:6px;padding:0 2px}}
+/* Bespoke fictional overhead city maps with uneven, rotated buildable parcels. */
+#map.bespoke-city-map{position:relative;display:block;width:100%;height:min(68vh,760px);min-height:500px;max-height:none;aspect-ratio:auto;overflow:hidden;padding:0;border:3px solid #354447;background:#9cae8c;isolation:isolate;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+.city-art-map{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.city-nameplate,.city-landmark{position:absolute;z-index:2;top:10px;padding:5px 9px;border:1px solid rgba(51,63,54,.55);background:rgba(251,247,226,.88);color:#293a34;font:900 10px/1.2 ui-monospace,monospace;letter-spacing:1px;pointer-events:none;box-shadow:1px 2px 3px #34423833}
+.city-nameplate{left:10px}.city-landmark{right:10px;max-width:42%;text-align:right}
+#map.bespoke-city-map .tile{position:absolute;z-index:1;display:block;min-width:0;min-height:0;margin:0;padding:0;overflow:hidden;border:1px solid rgba(64,72,54,.58);border-radius:3px;background:rgba(224,211,172,.82);box-shadow:2px 3px 4px rgba(27,39,30,.35),inset 0 0 0 2px rgba(255,255,255,.23);transform:rotate(var(--parcel-angle,0deg));cursor:pointer;transition:filter .12s,box-shadow .12s,background .12s}
+#map.bespoke-city-map .tile:hover{z-index:6;filter:brightness(1.12);box-shadow:0 0 0 2px #f7e28d,3px 5px 8px #1d2b24aa}
+#map.bespoke-city-map .tile.covered{outline:2px solid #25c67c;outline-offset:-2px;background-color:rgba(109,199,124,.84)}
+#map.bespoke-city-map .tile.demand-cell:not(.covered){box-shadow:0 0 0 2px #e7ad43,2px 3px 4px #1b271e66}
+#map.bespoke-city-map .tile .city-art{position:absolute;inset:0;display:block;pointer-events:none}
+#map.bespoke-city-map .tile .city-art i{position:absolute;display:block;left:8%;bottom:16%;width:30%;height:47%;border:1px solid #595b4d;background:#c89569;box-shadow:1px 2px 0 #51594a}
+#map.bespoke-city-map .tile .city-art i:nth-child(2){left:47%;bottom:24%;width:42%;height:58%;background:#b9785b}
+#map.bespoke-city-map .tile .city-art i:nth-child(3){left:17%;bottom:70%;width:19%;height:14%;border:0;background:#6c9c5e;box-shadow:18px 2px 0 #588a55,38px 0 0 #79a15f}
+#map.bespoke-city-map .tile.commercial .city-art i{background:#d3b370}#map.bespoke-city-map .tile.downtown .city-art i{background:#789398}#map.bespoke-city-map .tile.civic .city-art i{background:#d7c28d}#map.bespoke-city-map .tile.industrial .city-art i{background:#8c968d}#map.bespoke-city-map .tile.waterfront .city-art i{background:#c9a776}#map.bespoke-city-map .tile.park .city-art i{border:0;background:#64985a;box-shadow:18px -3px 0 #79a766,38px 2px 0 #4f8652}
+.parcel-caption{position:absolute;z-index:2;left:2px;right:2px;bottom:1px;overflow:hidden;color:#36453a;font:700 clamp(5px,.55vw,8px)/1.1 ui-monospace,monospace;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px #fff9;pointer-events:none}
+#map.bespoke-city-map .structure{position:absolute;z-index:4;left:50%;top:50%;width:48%;height:46%;transform:translate(-50%,-50%);border:2px solid #17222d;border-radius:3px;box-shadow:2px 3px 4px #14231c99;pointer-events:none}
+#map.bespoke-city-map .structure.server{background:repeating-linear-gradient(180deg,#263a47 0 18%,#486777 18% 23%,#a7d6a5 23% 28%,#263a47 28% 46%)}#map.bespoke-city-map .structure.server:after{content:"";position:absolute;left:12%;top:15%;width:4px;height:4px;border-radius:50%;background:#76f0b5;box-shadow:8px 0 #f1cf6b,16px 0 #76f0b5}
+#map.bespoke-city-map .structure.router{width:53%;height:32%;border-radius:50%;background:linear-gradient(#edf4dc 0 26%,#61bd8c 27% 78%,#2c7d67 79%)}#map.bespoke-city-map .structure.router:after{content:"";position:absolute;left:50%;top:-75%;height:80%;border-left:2px solid #314b4a}
+#map.bespoke-city-map .structure.tower{width:12%;height:74%;border:0;border-radius:0;background:linear-gradient(90deg,#9aa6a1,#394a50 45%,#d1d1b4 65%,#56615c)}#map.bespoke-city-map .structure.tower:after{content:"";position:absolute;left:-100%;top:6%;width:280%;height:22%;border:2px solid #394a50;border-radius:50%;box-shadow:0 10px 0 -2px #d5c777,0 20px 0 -2px #d5c777}
+#map.bespoke-city-map .structure.cable{width:72%;height:10%;border:0;border-radius:8px;background:#efcd64;box-shadow:0 1px 2px #675b37;transform:translate(-50%,-50%) rotate(-24deg)}
+.map-caption{align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:800px){#map.bespoke-city-map{height:62vh;min-height:390px}.city-nameplate,.city-landmark{top:5px;padding:4px 5px;font-size:8px}.city-nameplate{left:5px}.city-landmark{right:5px}#map.bespoke-city-map .tile .city-art i{border-width:0}.parcel-caption{font-size:5px}}

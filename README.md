@@ -1,27 +1,22 @@
 # ISP Tycoon
 
-Choose a starting city, rent or buy properties, install a server, and expand your ISP into other cities.
+An internet-provider management game played on OpenStreetMap city cores.
 
 ## Play
 
-[▶ Play ISP Tycoon online](https://iamgth.github.io/ISP-Tycoon-Game/)
+[▶ Play online](https://iamgth.github.io/ISP-Tycoon-Game/)
 
-## Real city maps
+## New-company setup and management
 
-The game now uses **OpenStreetMap street tiles** centered on the core of Prague, Madrid, London, Washington D.C., New York, Brasília, and Cape Town. The view is bounded to the selected city center rather than showing a world map. Property markers are positioned on actual OSM building footprints loaded from Overpass; if building data is temporarily unavailable, marked city locations remain available on the live street map.
+- Select a company name, starting city, start year, and number of rivals.
+- Begin in a garage with a starter server and founder. Grow customers against rival ISPs and the city's estimated population.
+- Simulation controls pause time or run at **1×, 2×, 3×, or 4×**. A game day takes 30 seconds at 1×. **NEXT DAY** advances immediately.
+- Take business loans; interest accrues daily and repayments use available cash.
+- Name and upgrade your office, hire technicians, sales staff, engineers, and support staff. Wages are paid daily.
+- Buy or rent mapped buildings, install network equipment, and unlock new cities.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). City map tiles and building data require an internet connection. OpenStreetMap data is available under the Open Database License (ODbL).
+## City-map data
 
-## Property and expansion gameplay
+Maps use OpenStreetMap city-centre tiles and building footprints returned by the Overpass API. The game attempts to show every mapped building footprint returned for the selected city-core area. OpenStreetMap is community-maintained, so some real-world buildings may not be mapped. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Internet access is required for map tiles and live building data. If Overpass is unavailable, the map remains playable with sample locations.
 
-- Select a starting city before beginning.
-- Click a marked building to buy it for **$900** or rent it for a **$250 deposit** plus **$12 per day**.
-- Install servers in properties you own or rent.
-- Expand to another city with a **$2,500 permit**; every city maintains its own properties and network equipment.
-- Rental fees apply each day across all operating cities.
-
-Design custom routers and original Wi-Fi packages, complete customer contracts, and grow your service coverage. Your save is stored locally in the browser.
-
-## Download
-
-Click **Code → Download ZIP**, extract the archive, and open `index.html`.
+Game progress is saved in browser local storage. Router names, package names, and entertainment add-ons are player-created fictional content.

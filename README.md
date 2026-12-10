@@ -5,11 +5,14 @@ A polished, standalone 6×6 pixel-style internet provider business game.
 ## Download and play offline
 
 1. On this repository page, click **Code → Download ZIP**.
-2. Extract the ZIP into a folder.
-3. Open `loader.html` in a modern web browser. It loads the game from the extracted folder; no installer or internet connection is needed.
-4. From the game menu choose **NEW GAME**, or choose **CONTINUE** to resume a save in that browser.
+2. Extract the ZIP with **Extract All**.
+3. Open the extracted folder.
+4. Double-click `loader.html`.
+5. It will show the loading screen and then open `index.html` automatically.
 
-Keep `loader.html`, `index.html`, `game.js`, and `styles.css` together in the same folder. You can also skip the loader and open `index.html` directly.
+Keep `loader.html`, `index.html`, `game.js`, and `styles.css` in the same folder.
+
+If the browser blocks automatic navigation, click **OPEN GAME DIRECTLY** on the loader page.
 
 ## Play online
 
@@ -23,7 +26,3 @@ Open the GitHub Pages site: https://iamgth.github.io/ISP-Tycoon-Game/
 - Build enough server capacity to maintain network uptime.
 - Advance through days and manage a growing provider.
 - Progress is saved locally in the browser.
-
-## Controls
-
-Choose a build item from the left panel, click a city block to place it, and use **Demolish** to remove structures or cables. Contract offers and network health are displayed on the right.

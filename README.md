@@ -8,18 +8,16 @@ Build an internet provider across real cities. Place infrastructure, connect ser
 
 ## Real city maps
 
-The game uses interactive OpenStreetMap street maps for **New York, London, Paris, and Tokyo**. Choose a city in the map toolbar, zoom and drag to explore, then click a marked block to build network infrastructure.
+Choose from **Prague, Madrid, London, Washington D.C., New York, Brasília, or Cape Town**. Drag and zoom the OpenStreetMap view, then place network infrastructure on the 12×12 service blocks.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). The map requires an internet connection. If map tiles or the Leaflet library cannot load, the game falls back to a simple offline city board.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). An internet connection is required for map tiles. If the map cannot load, the game uses a simple offline board.
 
 ## Download and play offline
 
 1. Click **Code → Download ZIP** on this repository page.
-2. Right-click the ZIP in Downloads and choose **Extract All**.
-3. Open the extracted folder.
-4. Double-click `index.html` to play. Keep all game files together.
-
-The game is designed for online maps; the basic board remains playable offline. Progress is saved in your browser.
+2. Right-click the ZIP and choose **Extract All**.
+3. Open the extracted folder and double-click `index.html`.
+4. Keep all game files together.
 
 ## Build your network
 

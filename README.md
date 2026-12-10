@@ -1,28 +1,32 @@
 # ISP Tycoon
 
-A polished, standalone 6×6 pixel-style internet provider business game.
-
-## Download and play offline
-
-1. On this repository page, click **Code → Download ZIP**.
-2. Extract the ZIP with **Extract All**.
-3. Open the extracted folder.
-4. Double-click `loader.html`.
-5. It will show the loading screen and then open `index.html` automatically.
-
-Keep `loader.html`, `index.html`, `game.js`, and `styles.css` in the same folder.
-
-If the browser blocks automatic navigation, click **OPEN GAME DIRECTLY** on the loader page.
+Build an internet provider across real cities. Place infrastructure, connect service blocks, and complete customer contracts.
 
 ## Play online
 
-Open the GitHub Pages site: https://iamgth.github.io/ISP-Tycoon-Game/
+**[▶ Play ISP Tycoon in your browser](https://iamgth.github.io/ISP-Tycoon-Game/)** — no download required.
 
-## Gameplay
+## Real city maps
 
-- Place servers, routers, radio towers, and cables on the 6×6 city map.
-- Expand covered areas to accept customer contracts.
-- Earn subscribers and daily recurring income.
-- Build enough server capacity to maintain network uptime.
-- Advance through days and manage a growing provider.
-- Progress is saved locally in the browser.
+The game uses interactive OpenStreetMap street maps for **New York, London, Paris, and Tokyo**. Choose a city in the map toolbar, zoom and drag to explore, then click a marked block to build network infrastructure.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). The map requires an internet connection. If map tiles or the Leaflet library cannot load, the game falls back to a simple offline city board.
+
+## Download and play offline
+
+1. Click **Code → Download ZIP** on this repository page.
+2. Right-click the ZIP in Downloads and choose **Extract All**.
+3. Open the extracted folder.
+4. Double-click `index.html` to play. Keep all game files together.
+
+The game is designed for online maps; the basic board remains playable offline. Progress is saved in your browser.
+
+## Build your network
+
+- **Server Rack** — adds 20 Mbps of network capacity.
+- **Fiber Router** — provides local service coverage.
+- **5G Tower** — covers a wider area and adds capacity.
+- **Fiber Cable** — place an underground network link.
+- **Bulldozer** — remove a structure or cable.
+
+Contracts earn rewards and add customers. Customers generate daily income. Build capacity and coverage to grow your ISP.
